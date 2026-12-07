@@ -1,0 +1,10 @@
+[Unit]
+Description=health-planner: calendar moves and deletions into the plans, planned meals into the Garmin food log, today's blood pressure, the daily health notes
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-%h/.config/health-planner/env
+ExecStart=%h/.local/bin/health daily
+Nice=10
+TimeoutStartSec=10min

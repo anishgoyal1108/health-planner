@@ -1,0 +1,9 @@
+[Unit]
+Description=health-planner water check every 30 minutes from 07:00 to 20:30 (Goals.md water.remind sets the hours and how often it pings)
+
+[Timer]
+OnCalendar=*-*-* 07..20:00,30:00
+AccuracySec=1m
+
+[Install]
+WantedBy=timers.target

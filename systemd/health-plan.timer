@@ -1,0 +1,10 @@
+[Unit]
+Description=health-planner evening run at 20:30 (catches up after a shutdown)
+
+[Timer]
+OnCalendar=*-*-* 20:30:00
+Persistent=true
+RandomizedDelaySec=2m
+
+[Install]
+WantedBy=timers.target

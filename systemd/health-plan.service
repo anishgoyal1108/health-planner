@@ -1,0 +1,10 @@
+[Unit]
+Description=health-planner: plan the next 7 days (on the planning day also next week and its grocery list)
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-%h/.config/health-planner/env
+ExecStart=%h/.local/bin/health evening
+Nice=10
+TimeoutStartSec=30min

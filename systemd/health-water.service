@@ -1,0 +1,9 @@
+[Unit]
+Description=health-planner water reminder: a KDE Connect ping to the phone when behind the day's schedule
+
+[Service]
+Type=oneshot
+EnvironmentFile=-%h/.config/health-planner/env
+ExecStart=%h/.local/bin/health water-check
+Nice=10
+TimeoutStartSec=5min
